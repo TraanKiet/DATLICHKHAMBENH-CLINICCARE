@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ClinicCare - Quản Lý Đặt Lịch Khám Bệnh</title>
+  <title>ClinicCare - Quản Lý Đặt Lịch Khám Bệnh (Bài 39)</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Thanh điều hướng SPA -->
   <header class="navbar">
-    <div class="logo">🏥 ClinicCare</div>
+    <div class="logo">🏥 ClinicCare <small style="font-size: 13px; color: #64748b; font-weight: 500;">(Bài 39)</small></div>
     <nav class="nav-tabs">
+      <a href="images/bt37.png" target="_blank" class="nav-btn" style="text-decoration: none; display: inline-flex; align-items: center;">Ảnh Bài 37</a>
+      <a href="bt38.html" class="nav-btn" style="text-decoration: none; display: inline-flex; align-items: center;">Trang Chủ (Bài 38)</a>
       <button id="tab-client" class="nav-btn active">Đặt Lịch Khám (Bệnh Nhân)</button>
       <button id="tab-admin" class="nav-btn">Tra Cứu & Quản Lý (Bác Sĩ/Admin)</button>
     </nav>
   </header>
+
   <main class="container">
     <!-- GIAO DIỆN 1: CLIENT PORTAL -->
     <section id="client-portal" class="portal-section active">
@@ -78,6 +80,7 @@
         </form>
       </div>
     </section>
+
     <!-- GIAO DIỆN 2: ADMIN/SEARCH PORTAL -->
     <section id="admin-portal" class="portal-section">
       <div class="card">
@@ -114,6 +117,15 @@
       </div>
     </section>
   </main>
+  <footer style="text-align: center; padding: 24px 16px; color: #64748b; font-size: 14px;">
+    <p>
+      <a href="images/bt37.png" target="_blank" style="color: #0d6efd; text-decoration: none; font-weight: 600;">Kết Quả Bài 37</a>
+      &nbsp;|&nbsp;
+      <a href="bt38.html" style="color: #0d6efd; text-decoration: none; font-weight: 600;">Trang Chủ (Bài 38)</a>
+      &nbsp;|&nbsp;
+      <a href="index.html" style="color: #0d6efd; text-decoration: none; font-weight: 600;">ClinicCare (Bài 39)</a>
+    </p>
+  </footer>
   <!-- MODAL TÙY CHỈNH THÔNG BÁO ĐẶT LỊCH THÀNH CÔNG -->
   <div id="success-modal" class="modal-backdrop">
     <div class="modal-box">

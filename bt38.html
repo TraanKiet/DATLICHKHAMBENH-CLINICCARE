@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 38 - Trang Chủ Kết Quả Thực Hành Web</title>
+  <style>
+    :root {
+      --primary: #3b49df;
+      --primary-hover: #2c38b8;
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #3b49df, #1e293b);
+      color: #ffffff;
+      padding: 36px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .student-info {
+      display: inline-flex;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav.top-menu {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav.top-menu a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    nav.top-menu a:hover {
+      background-color: #eef0ff;
+      color: var(--primary);
+    }
+
+    nav.top-menu a.highlight {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    nav.top-menu a.highlight:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .featured-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px 24px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .featured-card h2 {
+      font-size: 18px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .featured-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn-view {
+      display: inline-block;
+      padding: 10px 18px;
+      background-color: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-view:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .card h2 {
+      font-size: 18px;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eef0ff;
+    }
+
+    .exercise-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exercise-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .exercise-list li:hover {
+      border-color: var(--primary);
+      background-color: #eef0ff;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .badge-link {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background-color: #e2e8f0;
+      color: #334155;
+      transition: all 0.2s;
+    }
+
+    .badge-link:hover {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>TRANG CHỦ KẾT QUẢ THỰC HÀNH LẬP TRÌNH WEB</h1>
+    <div class="student-info">
+      <span><strong>Họ và tên:</strong> Trần Tuấn Kiệt</span>
+      <span>|</span>
+      <span><strong>MSSV:</strong> 241A010243</span>
+    </div>
+  </header>
+
+  <nav class="top-menu">
+    <a href="bt38.html">Trang chủ (Bài 38)</a>
+    <a href="images/bt37.png" target="_blank">Ảnh kết quả Bài 37</a>
+    <a href="#nhom-tb">Ảnh T4 - T8</a>
+    <a href="#nhom-kho">Ảnh K4 - K8</a>
+    <a href="index.html" class="highlight">Bài 39: ClinicCare (Đề 01) →</a>
+  </nav>
+
+  <main class="container">
+    <!-- Mục hiển thị kết quả Bài tập 37 -->
+    <section class="featured-card">
+      <div>
+        <h2>Kết Quả Bài Tập 37</h2>
+        <p>Hình ảnh minh chứng kết quả hoàn thành Bài tập 37 đã thực hiện trước đó.</p>
+      </div>
+      <a href="images/bt37.png" target="_blank" class="btn-view">Xem ảnh kết quả Bài 37</a>
+    </section>
+
+    <div class="grid-2">
+      <!-- Danh sách link ảnh kết quả T4 - T8 -->
+      <section id="nhom-tb" class="card">
+        <h2>Kết Quả Nhóm Trung Bình (T4 – T8)</h2>
+        <ul class="exercise-list">
+          <li>
+            <span>T4: Chuyển đổi Dark Mode</span>
+            <div class="btn-group">
+              <a href="images/2.png" target="_blank" class="badge-link">Ảnh 1</a>
+              <a href="images/3.png" target="_blank" class="badge-link">Ảnh 2</a>
+            </div>
+          </li>
+          <li>
+            <span>T5: Đồng hồ đếm ngược</span>
+            <div class="btn-group">
+              <a href="images/4.png" target="_blank" class="badge-link">Ảnh 1</a>
+              <a href="images/5.png" target="_blank" class="badge-link">Ảnh 2</a>
+            </div>
+          </li>
+          <li>
+            <span>T6: Kiểm tra số chẵn/lẻ</span>
+            <div class="btn-group">
+              <a href="images/6.png" target="_blank" class="badge-link">Ảnh 1</a>
+              <a href="images/7.png" target="_blank" class="badge-link">Ảnh 2</a>
+            </div>
+          </li>
+          <li>
+            <span>T7: Tính tổng mảng</span>
+            <div class="btn-group">
+              <a href="images/8.png" target="_blank" class="badge-link">Xem ảnh</a>
+            </div>
+          </li>
+          <li>
+            <span>T8: Tạo bảng cửu chương</span>
+            <div class="btn-group">
+              <a href="images/9.png" target="_blank" class="badge-link">Xem ảnh</a>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Danh sách link ảnh kết quả K4 - K8 -->
+      <section id="nhom-kho" class="card">
+        <h2>Kết Quả Nhóm Khó (K4 – K8)</h2>
+        <ul class="exercise-list">
+          <li>
+            <span>K4: Phân trang danh sách</span>
+            <div class="btn-group">
+              <a href="images/10.png" target="_blank" class="badge-link">Ảnh 1</a>
+              <a href="images/11.png" target="_blank" class="badge-link">Ảnh 2</a>
+            </div>
+          </li>
+          <li>
+            <span>K5: Kéo thả (Drag and Drop)</span>
+            <div class="btn-group">
+              <a href="images/12.png" target="_blank" class="badge-link">Ảnh 1</a>
+              <a href="images/13.png" target="_blank" class="badge-link">Ảnh 2</a>
+            </div>
+          </li>
+          <li>
+            <span>K6: Xử lý sự kiện bàn phím</span>
+            <div class="btn-group">
+              <a href="images/14.png" target="_blank" class="badge-link">Xem ảnh</a>
+            </div>
+          </li>
+          <li>
+            <span>K7: Hiệu ứng Parallax Scrolling</span>
+            <div class="btn-group">
+              <a href="images/15.png" target="_blank" class="badge-link">Ảnh 1</a>
+              <a href="images/16.png" target="_blank" class="badge-link">Ảnh 2</a>
+            </div>
+          </li>
+          <li>
+            <span>K8: Tính chỉ số BMI và phân loại</span>
+            <div class="btn-group">
+              <a href="images/17.png" target="_blank" class="badge-link">Xem ảnh</a>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Bài thực hành Lập trình Web • Trần Tuấn Kiệt (241A010243)
+  </footer>
+
+</body>
+</html>
