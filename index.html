@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClinicCare - Quản Lý Đặt Lịch Khám Bệnh</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Thanh điều hướng SPA -->
+  <header class="navbar">
+    <div class="logo">🏥 ClinicCare</div>
+    <nav class="nav-tabs">
+      <button id="tab-client" class="nav-btn active">Đặt Lịch Khám (Bệnh Nhân)</button>
+      <button id="tab-admin" class="nav-btn">Tra Cứu & Quản Lý (Bác Sĩ/Admin)</button>
+    </nav>
+  </header>
+  <main class="container">
+    <!-- GIAO DIỆN 1: CLIENT PORTAL -->
+    <section id="client-portal" class="portal-section active">
+      <div class="card form-card">
+        <h2>Đăng Ký Lịch Khám Bệnh</h2>
+        <p class="subtitle">Vui lòng điền đầy đủ thông tin bên dưới để đặt lịch hẹn.</p>
+        <form id="booking-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patient-name">Họ tên bệnh nhân <span class="req">*</span></label>
+              <input type="text" id="patient-name" placeholder="Nguyễn Văn A">
+              <small class="error-msg" id="err-name"></small>
+            </div>
+            <div class="form-group">
+              <label for="patient-phone">Số điện thoại <span class="req">*</span></label>
+              <input type="tel" id="patient-phone" placeholder="0912345678">
+              <small class="error-msg" id="err-phone"></small>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patient-email">Email</label>
+              <input type="email" id="patient-email" placeholder="example@gmail.com">
+              <small class="error-msg" id="err-email"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="department">Khoa khám <span class="req">*</span></label>
+              <select id="department">
+                <option value="">-- Chọn khoa khám --</option>
+                <option value="Nội">Khoa Nội</option>
+                <option value="Ngoại">Khoa Ngoại</option>
+                <option value="Nhi">Khoa Nhi</option>
+                <option value="Răng Hàm Mặt">Răng Hàm Mặt</option>
+              </select>
+              <small class="error-msg" id="err-dept"></small>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="exam-date">Ngày khám <span class="req">*</span></label>
+              <input type="date" id="exam-date">
+              <small class="error-msg" id="err-date"></small>
+            </div>
+            <div class="form-group">
+              <label for="exam-time">Khung giờ khám <span class="req">*</span></label>
+              <select id="exam-time">
+                <option value="">-- Chọn khung giờ --</option>
+                <option value="Sáng: 08:00 - 11:30">Sáng: 08:00 - 11:30</option>
+                <option value="Chiều: 13:30 - 17:00">Chiều: 13:30 - 17:00</option>
+              </select>
+              <small class="error-msg" id="err-time"></small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="symptoms">Triệu chứng bệnh <span class="req">*</span></label>
+            <textarea id="symptoms" rows="3" placeholder="Mô tả ngắn gọn triệu chứng bạn đang gặp phải..."></textarea>
+            <small class="error-msg" id="err-symptoms"></small>
+          </div>
+          <button type="submit" class="btn-primary">Đặt lịch</button>
+        </form>
+      </div>
+    </section>
+    <!-- GIAO DIỆN 2: ADMIN/SEARCH PORTAL -->
+    <section id="admin-portal" class="portal-section">
+      <div class="card">
+        <div class="admin-header">
+          <h2>Danh Sách Lịch Hẹn Khám Bệnh</h2>
+          <div class="toolbar">
+            <input type="text" id="search-input" placeholder="Tìm theo Mã lịch hẹn hoặc SĐT...">
+            <select id="sort-date">
+              <option value="default">Sắp xếp theo Ngày khám</option>
+              <option value="asc">Ngày khám: Tăng dần (Gần nhất)</option>
+              <option value="desc">Ngày khám: Giảm dần (Xa nhất)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table id="appointments-table">
+            <thead>
+              <tr>
+                <th>Mã lịch hẹn</th>
+                <th>Họ tên</th>
+                <th>Số điện thoại</th>
+                <th>Khoa</th>
+                <th>Ngày giờ khám</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="appointments-tbody">
+              <!-- Dữ liệu render bằng JS -->
+            </tbody>
+          </table>
+        </div>
+        <p id="empty-state" class="empty-msg" style="display: none;">Chưa có lịch hẹn nào phù hợp.</p>
+      </div>
+    </section>
+  </main>
+  <!-- MODAL TÙY CHỈNH THÔNG BÁO ĐẶT LỊCH THÀNH CÔNG -->
+  <div id="success-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-icon">✅</div>
+      <h3>Đặt Lịch Khám Thành Công!</h3>
+      <p>Cảm ơn bạn đã tin tưởng ClinicCare. Mã lịch hẹn của bạn là:</p>
+      <div class="booking-code-box" id="modal-booking-code">CC-0000-00000000</div>
+      <p class="modal-note">Vui lòng lưu lại mã này để tra cứu thông tin khi đến khám.</p>
+      <button id="close-modal-btn" class="btn-primary">Đóng</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
